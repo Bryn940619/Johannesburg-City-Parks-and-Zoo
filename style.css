@@ -1,0 +1,362 @@
+:root {
+    --primary-color: darkgreen;
+    --secondary-color: forestgreen;
+    --highlight-color: rgba(255, 225, 55, 0.8);
+    --background-light: rgba(255, 255, 255, 0.9);
+    --text-dark: #131313;
+    --text-heading: #572800;
+    --header-height: 80px;
+    --tab-height: 40px;
+    --font-main: Helvetica, Arial, sans-serif;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background-color: #f4f4f4;
+    line-height: 1.6;
+    color: var(--text-dark);
+  }
+  
+  #header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 500;
+    width: 100%;
+    height: var(--header-height);
+    background-image: url('images/cover image.jpg');
+    background-repeat: repeat-x;
+    background-size: cover;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+  
+  #header img {
+    display: block;
+    margin: 0 auto;
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    padding-top: 10px;
+    object-fit: contain;
+  }
+  
+  
+  #tabs-top {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    z-index: 500;
+    width: 100%;
+    height: var(--tab-height);
+    background-color: var(--primary-color);
+    display: flex;
+  }
+  
+  #tabs-top a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    line-height: var(--tab-height);
+    transition: background 0.3s ease;
+  }
+  
+  #tabs-top a:hover {
+    background-color: #006400;
+  }
+  
+  #main {
+    margin-top: calc(var(--header-height) + var(--tab-height));
+    background: url('images/Blur-Map-2020.jpg') repeat-y center;
+    background-size: cover;
+  }
+  
+
+  #main-home {
+    margin-top: calc(80px + 40px); /* Adjusts for fixed header + top tabs */
+    margin-bottom: 40px;           /* Adjusts for fixed bottom tabs */
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  #main-home img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  
+  
+  
+  #content {
+    padding: 20px 0;
+  }
+  
+  #info-box-full {
+    background-color: var(--background-light);
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  #info-box-full img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 15px;
+  }
+  
+  #info-box-full h3 {
+    text-align: center;
+    font-size: 1.5em;
+    color: var(--text-heading);
+    margin-bottom: 10px;
+  }
+  
+  #info-box-full h4 {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  
+  #info-box-full p {
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    text-align: justify;
+  }
+  
+  #tabs-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 500;
+    width: 100%;
+    height: var(--tab-height);
+    background-color: var(--secondary-color);
+    display: flex;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  #tabs-bottom a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    line-height: var(--tab-height);
+    transition: background 0.3s ease;
+  }
+  
+  #tabs-bottom a:hover {
+    background-color: #228B22;
+  }
+  
+  /* Reusable Info Box Style (optional for other pages) */
+  a.info-box {
+    display: block;
+    width: 90%;
+    height: auto;
+    margin: 12px auto;
+    padding: 10px;
+    background: var(--highlight-color);
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+  
+  a.info-box:hover {
+    transform: scale(1.02);
+  }
+  
+  .info-box img {
+    float: left;
+    height: 50px;
+    margin: 10px;
+  }
+  
+  .info-box img.right {
+    float: right;
+    height: 40px;
+    margin-top: 25px;
+  }
+  
+  .info-box h3 {
+    margin: 0;
+    color: var(--text-heading);
+  }
+  
+  .info-box p {
+    margin: 0;
+    color: var(--text-dark);
+  }
+  
+  /* ---------------------- */
+  /* 📱 Mobile Responsiveness */
+  /* ---------------------- */
+  @media (max-width: 768px) {
+    #tabs-top a,
+    #tabs-bottom a {
+      font-size: 14px;
+      padding: 0;
+    }
+  
+    #info-box-full {
+      padding: 15px;
+    }
+  
+    #info-box-full h3 {
+      font-size: 1.3em;
+    }
+  
+    #info-box-full h4 {
+      font-size: 1.1em;
+    }
+  
+    a.info-box {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: auto;
+      padding: 15px;
+    }
+  
+    .info-box img,
+    .info-box img.right {
+      float: none;
+      display: block;
+      margin: 10px auto;
+    }
+  
+    .info-box h3,
+    .info-box p {
+      width: 100%;
+      font-size: 1em;
+    }
+  
+    #header img {
+      height: 60%;
+      padding-top: 10px;
+    }
+  
+    #main {
+      background-size: cover;
+    }
+  }
+
+  a.info-box {
+    display: block;
+    width: 90%;
+    height: auto;
+    margin: 12px auto;
+    padding: 10px;
+    background: var(--highlight-color);
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+  
+  .info-box img {
+    float: left;
+    height: 50px;
+    margin: 10px;
+  }
+  
+  .info-box img.right {
+    float: right;
+    height: 40px;
+    margin-top: 25px;
+  }
+
+  @media (max-width: 768px) {
+    a.info-box {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: auto;
+      padding: 15px;
+    }
+  
+    .info-box img,
+    .info-box img.right {
+      float: none;
+      display: block;
+      margin: 10px auto;
+    }
+  
+    .info-box h3,
+    .info-box p {
+      width: 100%;
+      font-size: 1em;
+    }
+
+    @media (max-width: 768px) {
+        #main-home {
+          margin-top: calc(70px + 40px); /* Slight adjustment if header is smaller on mobile */
+        }
+
+        #main-home img {
+            width: 100%;
+            height: auto;
+          }
+  }
+   
+}
+
+/* Base Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  padding: 10px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#header img {
+  max-width: 150px;
+  height: auto;
+}
+
+
+/* Weather icon image */
+img.info-box-weather-icon {
+  height       : 30px;
+  width        : 30px;
+  margin-right : 10px;
+  object-fit   : contain;
+}
+
+/* Weather temperature heading */
+h1.info-box-weather-icon {
+  font-size     : 65px;
+  font-weight   : 200;
+  margin        : 0;
+  padding       : 0;
+  line-height   : 1;
+}
+
+table{
+  width: 100%;
+}
+
+td{
+  border-top: 1px solid #131313;
+}
+
